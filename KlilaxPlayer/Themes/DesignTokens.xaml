@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- KLILAX Design Tokens (from spec section 2) -->
+    <Color x:Key="NeonColor">#FFFF1E3C</Color>
+    <Color x:Key="NeonSoftColor">#66FF1E3C</Color>
+    <Color x:Key="BgColor">#FF08070C</Color>
+    <Color x:Key="CardColor">#FF12101A</Color>
+    <Color x:Key="Card2Color">#FF1B1826</Color>
+    <Color x:Key="MutedColor">#FF9AA0AA</Color>
+    <Color x:Key="WhiteColor">#FFFFFFFF</Color>
+    <Color x:Key="HairColor">#FF322E3E</Color>
+
+    <SolidColorBrush x:Key="Neon" Color="{StaticResource NeonColor}" />
+    <SolidColorBrush x:Key="NeonSoft" Color="{StaticResource NeonSoftColor}" />
+    <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="Card" Color="{StaticResource CardColor}" />
+    <SolidColorBrush x:Key="Card2" Color="{StaticResource Card2Color}" />
+    <SolidColorBrush x:Key="Muted" Color="{StaticResource MutedColor}" />
+    <SolidColorBrush x:Key="White" Color="{StaticResource WhiteColor}" />
+    <SolidColorBrush x:Key="Hair" Color="{StaticResource HairColor}" />
+
+    <!-- Radial glow for the app background top edge (subtle) -->
+    <RadialGradientBrush x:Key="AppBgBrush" Center="0.5,0" GradientOrigin="0.5,0" RadiusX="1.2" RadiusY="0.9">
+        <GradientStop Color="#22FF1E3C" Offset="0" />
+        <GradientStop Color="#0008070C" Offset="0.55" />
+        <GradientStop Color="#FF08070C" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- Common shadows / glows -->
+    <DropShadowEffect x:Key="NeonGlow" Color="#FFFF1E3C" BlurRadius="24" ShadowDepth="0" Opacity="0.55" />
+    <DropShadowEffect x:Key="NeonGlowSoft" Color="#FFFF1E3C" BlurRadius="18" ShadowDepth="0" Opacity="0.35" />
+    <DropShadowEffect x:Key="NeonGlowStrong" Color="#FFFF1E3C" BlurRadius="40" ShadowDepth="0" Opacity="0.85" />
+
+    <!-- Typography -->
+    <FontFamily x:Key="UiFont">Segoe UI, Segoe UI Variable Text, sans-serif</FontFamily>
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI, sans-serif</FontFamily>
+
+</ResourceDictionary>

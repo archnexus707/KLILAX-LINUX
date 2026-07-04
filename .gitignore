@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+dist/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# Internal working notes
+SESSION_STATE.md
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Reference material (not part of this project)
+android_ref/
+WINDOWS_BUILD_PROMPT.txt
