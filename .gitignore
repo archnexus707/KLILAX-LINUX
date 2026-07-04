@@ -18,3 +18,6 @@ desktop.ini
 # Reference material (not part of this project)
 android_ref/
 WINDOWS_BUILD_PROMPT.txt
+
+# Development screenshots
+*_screenshot.png
