@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KlilaxPlayer.Views.EmptyView"
+             Background="Transparent">
+    <Grid Margin="40">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <!-- WPF NeonGlowSoft DropShadow Effect -> Avalonia BoxShadow on the Border. -->
+            <Border Width="120" Height="120" CornerRadius="30" Background="{StaticResource Card2}"
+                    Margin="0,0,0,24" ClipToBounds="True" BoxShadow="0 0 18 0 #66FF1E3C">
+                <Image Source="/Assets/logo.png" Stretch="UniformToFill" Opacity="0.6"/>
+            </Border>
+            <TextBlock x:Name="TitleText" Theme="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock x:Name="SubtitleText" Foreground="{StaticResource Muted}" FontSize="14"
+                       TextAlignment="Center" MaxWidth="440" TextWrapping="Wrap" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>

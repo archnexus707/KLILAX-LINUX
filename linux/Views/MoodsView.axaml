@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KlilaxPlayer.Views.MoodsView"
+             Background="Transparent">
+    <UserControl.Styles>
+        <!-- Ported from the WPF "MoodCard" Border style. Applied via Classes="moodCard".
+             DropShadow Effect -> BoxShadow; the hover scale Storyboard -> RenderTransform
+             + TransformOperationsTransition. -->
+        <Style Selector="Border.moodCard">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.moodCard:pointerover">
+            <Setter Property="BorderBrush" Value="{StaticResource Neon}" />
+            <Setter Property="RenderTransform" Value="scale(1.03)" />
+            <Setter Property="BoxShadow" Value="0 0 18 0 #66FF1E3C" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="32,24,32,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="MOODS" Theme="{StaticResource H1}"/>
+            <TextBlock Text="Pick a vibe — KLILAX sets effects and shuffles matching tracks"
+                       Margin="18,16,0,0"
+                       Foreground="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,20,0,0">
+            <ToggleButton x:Name="LibraryChip" Theme="{StaticResource PillChip}" Content="LIBRARY" Margin="0,0,10,0" Click="LibraryChip_Click"/>
+            <ToggleButton Theme="{StaticResource PillChip}" IsChecked="True" Content="MOODS"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="-8,16,-8,-8">
+            <UniformGrid x:Name="MoodsGridHost" Columns="3">
+                <Border Classes="moodCard" Tag="chill">
+                    <StackPanel>
+                        <TextBlock Text="CHILL" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Slowed + Plate Reverb" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="sad">
+                    <StackPanel>
+                        <TextBlock Text="SAD" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Slowed + Hall Reverb" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="hype">
+                    <StackPanel>
+                        <TextBlock Text="HYPE" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Nightcore Energy" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="dreamy">
+                    <StackPanel>
+                        <TextBlock Text="DREAMY" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="8D + Hall Reverb" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="love">
+                    <StackPanel>
+                        <TextBlock Text="LOVE" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Warm Room Reverb" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="nightdrive">
+                    <StackPanel>
+                        <TextBlock Text="NIGHT DRIVE" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="8D fast + Slowed + Plate" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="workout">
+                    <StackPanel>
+                        <TextBlock Text="WORKOUT" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Fast Nightcore" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="focus">
+                    <StackPanel>
+                        <TextBlock Text="FOCUS" Foreground="{StaticResource Neon}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="Clean Room Reverb" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="moodCard" Tag="default" BorderBrush="{StaticResource NeonSoft}">
+                    <StackPanel>
+                        <TextBlock Text="DEFAULT" Foreground="{StaticResource White}" FontWeight="Bold" FontSize="22" />
+                        <TextBlock Text="No effects, full library" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

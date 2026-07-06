@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KlilaxPlayer.Views.SettingsView"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24,32,28" MaxWidth="860" HorizontalAlignment="Left">
+            <TextBlock Text="SETTINGS" Theme="{StaticResource H1}"/>
+
+            <!-- ============ Music folders ============ -->
+            <Border Theme="{StaticResource Panel}" Margin="0,22,0,0">
+                <StackPanel>
+                    <TextBlock Text="MUSIC FOLDERS" Theme="{StaticResource Label}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <ListBox x:Name="FoldersList" MinHeight="110" MaxHeight="200"
+                             Background="{StaticResource Card2}" Foreground="{StaticResource White}"
+                             BorderThickness="0" Padding="6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Theme="{StaticResource GhostButton}" Content="+ ADD FOLDER" Click="AddFolder_Click"/>
+                        <Button Theme="{StaticResource GhostButton}" Content="REMOVE SELECTED" Click="RemoveFolder_Click" Margin="10,0,0,0"/>
+                        <Button Theme="{StaticResource GhostButton}" Content="RESCAN LIBRARY" Click="Rescan_Click" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ScanStatus" Theme="{StaticResource Label}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ============ Audio output ============ -->
+            <Border Theme="{StaticResource Panel}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="AUDIO OUTPUT" Theme="{StaticResource Label}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <!-- TODO Linux device enumeration: only "System default" is offered. -->
+                    <ComboBox x:Name="DeviceCombo" Theme="{StaticResource DarkCombo}" MinWidth="360" HorizontalAlignment="Left"
+                              SelectionChanged="Device_Changed"/>
+                    <TextBlock Text="Applies immediately, even mid-track. Unplugged devices fall back to the system default."
+                               Theme="{StaticResource Label}" Margin="0,8,0,0"/>
+                    <TextBlock Text="Recommended: earphones or a headset for the 8D orbit effect, or an external speaker for full bass — built-in laptop speakers won't do the effects justice."
+                               Theme="{StaticResource Label}" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource Neon}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ============ Effect guide ============ -->
+            <Border Theme="{StaticResource Panel}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="EFFECT GUIDE — WHAT WORKS ON WHAT" Theme="{StaticResource Label}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <UniformGrid Columns="2" HorizontalAlignment="Left">
+                        <TextBlock Theme="{StaticResource Body}" Text="8D orbit" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Earphones / headset / earbuds only — speakers can't separate your ears" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="SLOW / NIGHT" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Any output" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="Reverb rooms" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Any output — richest on headphones or a good speaker" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="Bass boost / EQ" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="External speaker or quality headphones — laptop speakers can't reproduce sub-bass" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </UniformGrid>
+                    <TextBlock Text="KLILAX checks your active output and nudges you if an effect won't shine on it."
+                               Theme="{StaticResource Label}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ============ Shortcuts ============ -->
+            <Border Theme="{StaticResource Panel}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="KEYBOARD SHORTCUTS" Theme="{StaticResource Label}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <UniformGrid Columns="2" HorizontalAlignment="Left">
+                        <TextBlock Theme="{StaticResource Body}" Text="Space" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Play / pause" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="←  /  →" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Seek 5 seconds" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="↑  /  ↓" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Volume" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="S" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Toggle shuffle" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="R" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Cycle repeat" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="F" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Favorite current track" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="M" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Mute / unmute" VerticalAlignment="Center"/>
+                        <TextBlock Theme="{StaticResource Body}" Text="Ctrl+Alt+P / N / B" Margin="0,3"/>
+                        <TextBlock Theme="{StaticResource Label}" Text="Global: play-pause / next / previous (works in background)" VerticalAlignment="Center"/>
+                    </UniformGrid>
+                    <TextBlock Text="Hardware media keys work through the desktop media controls."
+                               Theme="{StaticResource Label}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ============ Storage ============ -->
+            <Border Theme="{StaticResource Panel}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="DATA" Theme="{StaticResource Label}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="StorageText" Theme="{StaticResource Label}"/>
+                    <Button Theme="{StaticResource GhostButton}" Content="OPEN DATA FOLDER" Click="OpenData_Click" Margin="0,10,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

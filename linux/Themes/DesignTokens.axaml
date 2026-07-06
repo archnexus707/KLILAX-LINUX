@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- KLILAX Design Tokens (ported from the WPF theme) -->
+    <Color x:Key="NeonColor">#FFFF1E3C</Color>
+    <Color x:Key="NeonSoftColor">#66FF1E3C</Color>
+    <Color x:Key="BgColor">#FF08070C</Color>
+    <Color x:Key="CardColor">#FF12101A</Color>
+    <Color x:Key="Card2Color">#FF1B1826</Color>
+    <Color x:Key="MutedColor">#FF9AA0AA</Color>
+    <Color x:Key="WhiteColor">#FFFFFFFF</Color>
+    <Color x:Key="HairColor">#FF322E3E</Color>
+
+    <SolidColorBrush x:Key="Neon" Color="{StaticResource NeonColor}" />
+    <SolidColorBrush x:Key="NeonSoft" Color="{StaticResource NeonSoftColor}" />
+    <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="Card" Color="{StaticResource CardColor}" />
+    <SolidColorBrush x:Key="Card2" Color="{StaticResource Card2Color}" />
+    <SolidColorBrush x:Key="Muted" Color="{StaticResource MutedColor}" />
+    <SolidColorBrush x:Key="White" Color="{StaticResource WhiteColor}" />
+    <SolidColorBrush x:Key="Hair" Color="{StaticResource HairColor}" />
+
+    <!-- Radial glow for the app background top edge (subtle) -->
+    <RadialGradientBrush x:Key="AppBgBrush" Center="50%,0%" GradientOrigin="50%,0%" RadiusX="120%" RadiusY="90%">
+        <GradientStop Color="#22FF1E3C" Offset="0" />
+        <GradientStop Color="#0008070C" Offset="0.55" />
+        <GradientStop Color="#FF08070C" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- Typography: Inter is bundled via WithInterFont(); it stands in for Segoe UI. -->
+    <FontFamily x:Key="UiFont">Inter</FontFamily>
+    <FontFamily x:Key="DisplayFont">Inter</FontFamily>
+
+</ResourceDictionary>

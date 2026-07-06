@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:KlilaxPlayer.Models"
+             x:Class="KlilaxPlayer.Views.LibraryView"
+             x:CompileBindings="False"
+             Background="Transparent">
+    <UserControl.Styles>
+        <!-- Track list container + rows (ported from the WPF "TrackList" ListBox style).
+             WPF ControlTemplate triggers become Avalonia pseudo-class selectors. -->
+        <Style Selector="ListBox#TrackListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBox#TrackListBox ListBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="6,4" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+        </Style>
+        <!-- Retint the Fluent selection/hover (which is blue by default) to neon.
+             The theme paints the inner presenter, so target the template part. -->
+        <Style Selector="ListBox#TrackListBox ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style Selector="ListBox#TrackListBox ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#40FF1E3C" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style Selector="ListBox#TrackListBox ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter:pointerover">
+            <Setter Property="Background" Value="#55FF1E3C" />
+        </Style>
+        <Style Selector="ListBox#TrackListBox ListBoxItem:selected">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="32,24,32,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="LIBRARY" Theme="{StaticResource H1}"/>
+            <TextBlock x:Name="CountText" Text="0 tracks" Margin="16,10,0,0"
+                       Foreground="{StaticResource Muted}" FontSize="14" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,20,0,0">
+            <ToggleButton Theme="{StaticResource PillChip}" IsChecked="True" Content="LIBRARY" Margin="0,0,10,0"/>
+            <ToggleButton Theme="{StaticResource PillChip}" Content="MOODS" Click="OpenMoods_Click"/>
+            <Button x:Name="AddFolderBtn" Theme="{StaticResource GhostButton}" Content="＋ Add folder" Margin="16,0,0,0" Click="AddFolder_Click"/>
+            <Button x:Name="RescanBtn" Theme="{StaticResource GhostButton}" Content="↻ Rescan" Margin="8,0,0,0" Click="Rescan_Click"/>
+        </StackPanel>
+
+        <TextBox Grid.Row="2" x:Name="SearchBox" Theme="{StaticResource SearchBox}"
+                 Margin="0,20,0,10" TextChanged="Search_TextChanged"/>
+
+        <TextBlock Grid.Row="3" x:Name="StatusLine"
+                   Foreground="{StaticResource Muted}" FontSize="12" Margin="6,0,6,8"/>
+
+        <ListBox Grid.Row="4" x:Name="TrackListBox"
+                 DoubleTapped="TrackListBox_DoubleTapped">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="models:Track">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="48" Height="48" CornerRadius="10" Background="{StaticResource Card2}" ClipToBounds="True" Margin="0,0,14,0">
+                            <Grid>
+                                <Image Source="/Assets/logo.png" Stretch="UniformToFill" Opacity="0.6"/>
+                                <Image Source="{Binding Art}" Stretch="UniformToFill" />
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" Foreground="{StaticResource White}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Artist}" Foreground="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding DurationText}" VerticalAlignment="Center" Foreground="{StaticResource Muted}" FontSize="12"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>

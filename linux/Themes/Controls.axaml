@@ -1,0 +1,512 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Icon button used in the title bar (min/max/close) -->
+    <ControlTheme x:Key="WindowIconButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="6" Margin="2,4,2,4">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Close button: hover turns full red -->
+    <ControlTheme x:Key="WindowCloseButton" TargetType="Button" BasedOn="{StaticResource WindowIconButton}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="6" Margin="2,4,2,4">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="Background" Value="#E81123" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Pill chip (LIBRARY / MOODS / effect toggles). Neon fill when checked -->
+    <ControlTheme x:Key="PillChip" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{StaticResource Card2}" />
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource Hair}" />
+        <Setter Property="Padding" Value="22,10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="24"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource NeonSoft}" />
+        </Style>
+        <Style Selector="^:checked /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Neon}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Neon}" />
+            <Setter Property="BoxShadow" Value="0 0 16 0 #66FF1E3C" />
+        </Style>
+        <Style Selector="^:checked">
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Ghost button (secondary actions) -->
+    <ControlTheme x:Key="GhostButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Card2}" />
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource Hair}" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="18"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource NeonSoft}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Big neon play button -->
+    <ControlTheme x:Key="NeonPlayButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Neon}" />
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="68" />
+        <Setter Property="Height" Value="68" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Ellipse x:Name="glow" Fill="{StaticResource Neon}" Opacity="0.35" Margin="-8" />
+                    <Ellipse x:Name="body" Fill="{TemplateBinding Background}" />
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Ellipse#glow">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+        <Style Selector="^:pressed /template/ Ellipse#body">
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Circular ghost transport button (prev/next/shuffle/repeat) -->
+    <ControlTheme x:Key="TransportButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="22">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Nav sidebar item -->
+    <ControlTheme x:Key="NavItem" TargetType="RadioButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}" Margin="6,2">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="Left" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+        </Style>
+        <Style Selector="^:checked /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ============ Neon slider (seek / volume / bass) ============ -->
+    <ControlTheme x:Key="NeonSliderThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Width="16" Height="16" Background="Transparent">
+                    <Border CornerRadius="8" Background="{StaticResource Neon}" BoxShadow="0 0 12 0 #66FF1E3C" />
+                    <Ellipse Fill="{StaticResource White}" Width="6" Height="6" Opacity="0.95" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NeonSliderFill" TargetType="RepeatButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Height="4" CornerRadius="2" Background="{StaticResource Neon}" BoxShadow="0 0 10 0 #55FF1E3C" VerticalAlignment="Center" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NeonSliderRest" TargetType="RepeatButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Height="4" CornerRadius="2" Background="Transparent" VerticalAlignment="Center" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NeonSlider" TargetType="Slider">
+        <Setter Property="Height" Value="22" />
+        <Setter Property="IsSnapToTickEnabled" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent">
+                    <Border Height="4" CornerRadius="2" Background="{StaticResource Card2}" VerticalAlignment="Center" />
+                    <Track Name="PART_Track"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           Orientation="{TemplateBinding Orientation}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Theme="{StaticResource NeonSliderFill}" Focusable="False" />
+                        </Track.DecreaseButton>
+                        <Thumb Theme="{StaticResource NeonSliderThumb}" Width="16" Height="16" />
+                        <Track.IncreaseButton>
+                            <RepeatButton Theme="{StaticResource NeonSliderRest}" Focusable="False" />
+                        </Track.IncreaseButton>
+                    </Track>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- Vertical variant for EQ bands: fill rises from the bottom -->
+    <ControlTheme x:Key="NeonSliderVFill" TargetType="RepeatButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Width="4" CornerRadius="2" Background="{StaticResource Neon}" BoxShadow="0 0 10 0 #55FF1E3C" HorizontalAlignment="Center" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NeonSliderVRest" TargetType="RepeatButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Width="4" CornerRadius="2" Background="Transparent" HorizontalAlignment="Center" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NeonSliderV" TargetType="Slider">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Orientation" Value="Vertical" />
+        <Setter Property="IsSnapToTickEnabled" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent">
+                    <Border Width="4" CornerRadius="2" Background="{StaticResource Card2}" HorizontalAlignment="Center" />
+                    <Track Name="PART_Track"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           Orientation="{TemplateBinding Orientation}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Theme="{StaticResource NeonSliderVFill}" Focusable="False" />
+                        </Track.DecreaseButton>
+                        <Thumb Theme="{StaticResource NeonSliderThumb}" Width="16" Height="16" />
+                        <Track.IncreaseButton>
+                            <RepeatButton Theme="{StaticResource NeonSliderVRest}" Focusable="False" />
+                        </Track.IncreaseButton>
+                    </Track>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- ============ Dark ComboBox ============ -->
+    <ControlTheme x:Key="DarkComboItem" TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}" Margin="4,1">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#root">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="DarkCombo" TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="Background" Value="{StaticResource Card2}" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource DarkComboItem}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Border x:Name="root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{StaticResource Hair}"
+                            BorderThickness="1"
+                            CornerRadius="12" />
+                    <ContentControl Content="{TemplateBinding SelectionBoxItem}"
+                                    Margin="14,9,34,9"
+                                    VerticalAlignment="Center"
+                                    IsHitTestVisible="False"
+                                    Foreground="{TemplateBinding Foreground}" />
+                    <TextBlock Text="&#x25BE;" FontSize="12"
+                               Foreground="{StaticResource Muted}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Margin="0,0,14,0" IsHitTestVisible="False" />
+                    <Popup Name="PART_Popup"
+                           IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                           PlacementMode="Bottom"
+                           IsLightDismissEnabled="True">
+                        <Border Background="{StaticResource Card}"
+                                BorderBrush="{StaticResource Hair}"
+                                BorderThickness="1" CornerRadius="12" Padding="0,4"
+                                MinWidth="{Binding $parent[ComboBox].Bounds.Width}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsPresenter Name="PART_ItemsPresenter" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource NeonSoft}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource Neon}" />
+        </Style>
+        <Style Selector="^:dropdownopen /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ============ Slim dark scrollbars (app-wide) ============ -->
+    <ControlTheme x:Key="ScrollBarThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="#40FFFFFF" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#66FFFFFF" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}">
+                    <Track Name="PART_Track"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           ViewportSize="{TemplateBinding ViewportSize}"
+                           Orientation="{TemplateBinding Orientation}"
+                           IsDirectionReversed="True">
+                        <Thumb Theme="{StaticResource ScrollBarThumb}" />
+                    </Track>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="9" />
+        </Style>
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="9" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Panel / card -->
+    <ControlTheme x:Key="Panel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Card}" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="18" />
+    </ControlTheme>
+
+    <!-- Search box -->
+    <ControlTheme x:Key="SearchBox" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource Card2}" />
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="CaretBrush" Value="{StaticResource Neon}" />
+        <Setter Property="SelectionBrush" Value="{StaticResource NeonSoft}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource Hair}" />
+        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="root"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="18"
+                        Padding="{TemplateBinding Padding}">
+                    <ScrollViewer Name="PART_ScrollViewer"
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="Hidden"
+                                  VerticalAlignment="Center">
+                        <TextPresenter Name="PART_TextPresenter"
+                                       Text="{TemplateBinding Text, Mode=TwoWay}"
+                                       CaretIndex="{TemplateBinding CaretIndex}"
+                                       SelectionStart="{TemplateBinding SelectionStart}"
+                                       SelectionEnd="{TemplateBinding SelectionEnd}"
+                                       TextAlignment="{TemplateBinding TextAlignment}"
+                                       TextWrapping="{TemplateBinding TextWrapping}"
+                                       PasswordChar="{TemplateBinding PasswordChar}"
+                                       RevealPassword="{TemplateBinding RevealPassword}"
+                                       CaretBrush="{TemplateBinding CaretBrush}"
+                                       SelectionBrush="{TemplateBinding SelectionBrush}"
+                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                       Foreground="{StaticResource White}"
+                                       VerticalAlignment="Center" />
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:focus-within /template/ Border#root">
+            <Setter Property="BorderBrush" Value="{StaticResource Neon}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Track card (used in library list) -->
+    <ControlTheme x:Key="TrackRow" TargetType="Border">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Margin" Value="6,4" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{StaticResource Card2}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Wide letter spaced heading (LIBRARY, NOW PLAYING, MOODS) -->
+    <ControlTheme x:Key="H1" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Neon}" />
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="Label" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="12" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="Body" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource White}" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="14" />
+    </ControlTheme>
+
+</ResourceDictionary>

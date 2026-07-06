@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KlilaxPlayer.Windows.MiniPlayerWindow"
+        Title="KLILAX Mini" Width="360" Height="140"
+        MinWidth="320" MinHeight="120"
+        SystemDecorations="None"
+        Background="{StaticResource Card}"
+        Topmost="True" ShowInTaskbar="True"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource UiFont}" Foreground="{StaticResource White}">
+
+    <Border Background="{StaticResource Card}" BorderBrush="{StaticResource Neon}" BorderThickness="1"
+            PointerPressed="Root_PointerPressed">
+        <Grid Margin="10" ColumnDefinitions="Auto,*,Auto">
+
+            <Border Width="60" Height="60" CornerRadius="10" Background="{StaticResource Card2}" ClipToBounds="True" Margin="0,0,10,0">
+                <Image x:Name="Art" Stretch="UniformToFill" Source="/Assets/logo.png"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" Text="Nothing playing" Foreground="{StaticResource White}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="ArtistText" Text="—" Foreground="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Theme="{StaticResource TransportButton}" Content="&#x23EE;" Click="Prev_Click"/>
+                    <Button x:Name="PlayBtn" Theme="{StaticResource TransportButton}" Content="&#x25B6;" Click="PlayPause_Click"/>
+                    <Button Theme="{StaticResource TransportButton}" Content="&#x23ED;" Click="Next_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Theme="{StaticResource WindowIconButton}" Content="&#x29C9;"
+                        ToolTip.Tip="Back to full player" Click="Expand_Click" Width="34"/>
+                <Button Theme="{StaticResource WindowIconButton}" Content="&#x2715;"
+                        ToolTip.Tip="Close mini player" Click="Close_Click" Width="34"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
